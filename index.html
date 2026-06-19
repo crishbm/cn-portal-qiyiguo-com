@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>奇异果体育 · 稳定入口与导航说明</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f8fc;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #18455a;
+      line-height: 1.6;
+      padding: 0 1rem;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.8rem 0 2.5rem;
+    }
+
+    /* hero 区 */
+    .hero {
+      background: linear-gradient(145deg, #daf1f5 0%, #b6dfe8 100%);
+      border-radius: 36px 36px 36px 36px;
+      padding: 2.8rem 1.8rem;
+      margin-bottom: 2.2rem;
+      box-shadow: 0 8px 20px rgba(24, 69, 90, 0.07);
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0a2e3b;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      max-width: 580px;
+      margin: 0.6rem auto 1.2rem;
+      color: #1a4a5c;
+    }
+
+    .hero .highlight-link {
+      display: inline-block;
+      background: #1d6b7e;
+      color: #fff;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 4px 8px rgba(28, 97, 116, 0.15);
+    }
+
+    .hero .highlight-link:hover {
+      background: #0f5264;
+      transform: scale(1.02);
+    }
+
+    /* 网格卡片 */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-bottom: 2.4rem;
+    }
+
+    @media (max-width: 560px) {
+      .grid-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 1.6rem 1.4rem;
+      box-shadow: 0 6px 16px rgba(24, 69, 90, 0.05);
+      border: 1px solid #dcf0f5;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: #8cc5d6;
+      box-shadow: 0 8px 20px rgba(24, 69, 90, 0.08);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #0f4355;
+      margin-bottom: 0.4rem;
+      padding-bottom: 0.2rem;
+      border-bottom: 3px solid #b0dae7;
+      display: inline-block;
+    }
+
+    .card p, .card li {
+      font-size: 0.94rem;
+      color: #1f4c5d;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .card ul li::before {
+      content: "▹";
+      color: #2c8da8;
+      font-weight: 600;
+      margin-right: 0.4rem;
+    }
+
+    .card ul li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* 说明区 */
+    .explain-section {
+      background: #e7f3f8;
+      border-radius: 30px;
+      padding: 1.8rem 1.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .explain-section h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #073542;
+      margin-bottom: 0.8rem;
+    }
+
+    .explain-section p {
+      margin-bottom: 0.8rem;
+      color: #1a4759;
+    }
+
+    .explain-section a {
+      color: #1d6b7e;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 500;
+    }
+
+    .explain-section a:hover {
+      color: #094453;
+    }
+
+    /* FAQ 摘要 */
+    .faq-summary {
+      margin-bottom: 2.2rem;
+    }
+
+    .faq-summary h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #0f3b49;
+      margin-bottom: 1rem;
+    }
+
+    .faq-item {
+      background: #fff;
+      border-radius: 24px;
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid #d7eaf0;
+    }
+
+    .faq-item strong {
+      display: block;
+      font-weight: 600;
+      color: #0c4659;
+      margin-bottom: 0.3rem;
+      font-size: 1rem;
+    }
+
+    .faq-item p {
+      color: #245a6b;
+      font-size: 0.92rem;
+    }
+
+    /* 底部 */
+    .footer-links {
+      text-align: center;
+      padding: 1.6rem 0.6rem 0.4rem;
+      border-top: 1px solid #cde2ea;
+      font-size: 0.9rem;
+      color: #437281;
+    }
+
+    .footer-links p {
+      margin-bottom: 0.3rem;
+    }
+
+    .footer-links a {
+      color: #1d6b7e;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #c5dde6;
+      margin: 1.2rem 0;
+    }
+
+    .footnote {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6b8d9c;
+      margin-top: 1.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- hero -->
+    <div class="hero">
+      <h1>奇异果体育 · 稳定入口</h1>
+      <p>一个简洁、可靠的访问指引页面。从使用说明出发，帮助您快速了解平台定位与常规信息。</p>
+      <a href="https://cn-portal-qiyiguo.com" class="highlight-link">奇异果体育</a>
+    </div>
+
+    <!-- 优势卡片网格 -->
+    <div class="grid-cards">
+      <div class="card">
+        <h3>访问稳定</h3>
+        <p>主域名长期维护，入口清晰。通过<a href="https://cn-portal-qiyiguo.com">奇异果体育</a>可直接抵达，减少中间跳转与信息混乱。</p>
+      </div>
+      <div class="card">
+        <h3>页面说明透明</h3>
+        <p>所有功能分区、导航逻辑均按常规设计。本页即为辅助说明页，方便使用者快速上手。</p>
+      </div>
+      <div class="card">
+        <h3>场景覆盖全面</h3>
+        <ul>
+          <li>日常浏览与信息查阅</li>
+          <li>活动或资讯跟进</li>
+          <li>多端适配浏览</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>体验细节</h3>
+        <ul>
+          <li>响应式卡片布局</li>
+          <li>低干扰配色</li>
+          <li>直白内容，无夸大引导</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 说明区 -->
+    <div class="explain-section">
+      <h2>关于本页与入口说明</h2>
+      <p>本介绍页旨在为使用者提供一个稳定、清晰的起点。如果您正在寻找与<a href="https://cn-portal-qiyiguo.com">奇异果体育</a>相关的常规信息或访问路径，这里提供了基本的导航说明与使用参考。页面不包含无关弹窗或诱导链接，所有指向均保持直接与透明。</p>
+      <p>建议将本页加入浏览器书签，作为常用访问路径之一。平台内容与结构可能根据运营需要调整，此入口长期有效。</p>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-summary">
+      <h2>常见说明摘要</h2>
+      <div class="faq-item">
+        <strong>如何确定当前使用的是最新入口？</strong>
+        <p>优先使用 https://cn-portal-qiyiguo.com 作为基础地址。如遇访问问题，可检查网络环境或稍后重试。</p>
+      </div>
+      <div class="faq-item">
+        <strong>页面功能是否全面？</strong>
+        <p>本页面为辅助介绍性质，核心功能与内容仍以主站为准。本页只提供导航指引与使用摘要。</p>
+      </div>
+      <div class="faq-item">
+        <strong>是否推荐第三方工具或插件？</strong>
+        <p>不需要。直接通过浏览器访问<a href="https://cn-portal-qiyiguo.com">奇异果体育</a>即可获得完整体验，无需额外工具。</p>
+      </div>
+    </div>
+
+    <!-- 底部链接区 -->
+    <div class="footer-links">
+      <p>🔗 稳定入口：<a href="https://cn-portal-qiyiguo.com">奇异果体育</a></p>
+      <p>本页仅作为引导说明，不包含任何形式的诱导或强推内容。</p>
+      <hr>
+      <p>信息供参考 · 更新于近期</p>
+    </div>
+
+    <div class="footnote">
+      &copy; 页面说明 · 保持简洁
+    </div>
+  </div>
+</body>
+</html>
